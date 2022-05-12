@@ -1,6 +1,6 @@
 Before the client can gain access to any information it must be authenticated with the server. Authenticating does not create an encrypted connection, it simply identifies the client to the server. This is a 7 step process:
 
-## 1
+## Step 1
 **Client ➡️ Server**
 
 `1000bc0102009e04610b040189040c000000`
@@ -14,7 +14,7 @@ The first message from the client to the server requests a login portal by provi
 | 0489       | `0c000000`       | Bytes | 4      |
 
 
-## 2
+## Step 2
 **Client ⬅️ Server**
 
 `1600bc0103009e04610b040189040c000000190300000000`
@@ -29,7 +29,7 @@ If the client's version number is valid the server will respond with its own ver
 | 0319       | `00000000`       | Bytes | 4      |
 
 
-## 3
+## Step 3
 **Client ⬅️ Server**
 
 `2a00970103006406f15b0000e303--------------------------------e003000000000000000000000000`
@@ -42,7 +42,7 @@ If the client's version number is valid the server will respond with its own ver
 | `03E0`     | `000000000000000000000000` | Bytes | 12     |
 
 
-## 4
+## Step 4
 **Client ➡️ Server**
 
 `12003a0001009e04610b04010000000000000000`
@@ -55,21 +55,21 @@ If the client's version number is valid the server will respond with its own ver
 | --         | `0000000000000000` | Bytes | 8      |
 
 
-## 5
+## Step 5
 **Client ⬅️ Server**
 
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
 
 
-## 6
+## Step 6
 **Client ➡️ Server**
 
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
 
 
-## 7
+## Step 7
 **Client ⬅️ Server**
 
 | Enumerator | Description        | Type  | Length |
