@@ -1,0 +1,46 @@
+When the client sends `1600d5000200280202000000e90000002b0000002d000000`, the login server will respond with a list of all available game servers. This is transmitted as a Block Array with the enumerator `00E9`. The structure of this block array is as follows:
+
+Enumerator: `00E9`
+- Followed by 2 bytes. (Possibly the length of the array?)
+- Then repeating blocks:
+  - 2 Bytes -> Always either `0020` or `0026`
+  - `0385` -> 4 Bytes
+  - `06EE` -> 4 Bytes
+  - `02C7` -> 4 Bytes (Server ID)
+  - `0008` -> 8 Bytes
+  - `02FF` -> 4 Bytes
+  - `02ED` -> 4 Bytes
+  - `02D8` -> 4 Bytes
+  - `02EC` -> 4 Bytes
+  - `02D7` -> 4 Bytes
+  - `02AF` -> Sized
+  - `0013` -> Sized
+  - `00AA` -> Sized
+  - `01A6` -> Sized
+  - `06F1` -> 4 Bytes
+  - `0703` -> 1 Byte
+  - `0343` -> 4 Bytes (Number of Players)
+  - `0344` -> 4 Bytes
+  - `0259` -> 4 Bytes
+  - `03FD` -> 4 Bytes
+  - `02B3` -> 4 Bytes
+  - `0448` -> 4 Bytes (Region ID)
+  - `02D6` -> 4 Bytes
+  - `06F5` -> 4 Bytes
+  - `0299` -> 4 Bytes
+  - `0298` -> 4 Bytes
+  - `06BF` -> 4 Bytes
+  - `069C` -> 1 Byte (Password Required)
+  - `069B` -> 1 Byte (Always 00 or 01)
+  - `0300` -> Sized (Server Name)
+  - `01A4` -> Sized (MOTD)
+  - `02B2` -> 4 Bytes (Map ID)
+  - Also included if the server has a game in progress:
+    - `02B5` -> 4 Bytes
+    - `0347` -> 4 Bytes
+    - `02F4` -> 4 Bytes (Remaining Time in Seconds)
+    - `0035` -> 4 Bytes (Blood Eagle Score)
+    - `0197` -> 4 Bytes (Diamond Sword Score)
+  - `0246` -> 8 Bytes (Server Address)
+- `069F` -> 4 Bytes
+- `0347` -> 4 Bytes
