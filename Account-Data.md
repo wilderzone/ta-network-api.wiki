@@ -1,0 +1,1 @@
+Upon successfully authenticating with the login server, this is the first thing that the server sends to the client. 
