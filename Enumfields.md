@@ -1,3 +1,17 @@
+## Datatypes
+There are 7 datatypes used by TA's network protocol:
+| Datatype               | Description | Possible Values |
+|:-----------------------|:------------|:----------------|
+| Raw Byte               |             | Any hexadecimal byte. |
+| Integer                |             | `00000000` to `FFFFFFFF`. |
+| Boolean                |             | `01000000` (true) or `00000000` (false). |
+| String                 |             | Any valid UTF-8 byte or sequence of UTF-8 bytes from `20` to `6F`. |
+| EnumBlockArray         |             | 
+  |
+| ArrayOfEnumBlockArrays |             | 
+  |
+
+
 ## List
 A complete list of enumfields used by TA's network protocol.
 
