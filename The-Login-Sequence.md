@@ -3,7 +3,7 @@ Before the client can gain access to any information it must be authenticated wi
 ## Step 1
 **Client ➡️ Server**
 
-`1000bc0102009e04610b040189040c000000`
+Message: `1000bc0102009e04610b040189040c000000`
 
 The first message from the client to the server requests a login portal by providing the server with the client's version number.
 
@@ -17,7 +17,7 @@ The first message from the client to the server requests a login portal by provi
 ## Step 2
 **Client ⬅️ Server**
 
-`1600bc0103009e04610b040189040c000000190300000000`
+Message: `1600bc0103009e04610b040189040c000000190300000000`
 
 If the client's version number is valid the server will respond with its own version number. *Since the game hasn't been updated since 2016, this number is always `610b0401` for both client and server.*
 
@@ -32,7 +32,7 @@ If the client's version number is valid the server will respond with its own ver
 ## Step 3
 **Client ⬅️ Server**
 
-`2a00970103006406f15b0000e303--------------------------------e003000000000000000000000000`
+Message: `2a00970103006406f15b0000e303--------------------------------e003000000000000000000000000`
 
 | Enumerator | Description                | Type  | Length |
 |:----------:|:---------------------------|:------|-------:|
@@ -45,7 +45,7 @@ If the client's version number is valid the server will respond with its own ver
 ## Step 4
 **Client ➡️ Server**
 
-`12003a0001009e04610b04010000000000000000`
+Message: `12003a0001009e04610b04010000000000000000`
 
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
@@ -58,6 +58,8 @@ If the client's version number is valid the server will respond with its own ver
 ## Step 5
 **Client ⬅️ Server**
 
+Message: 
+
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
 
@@ -65,12 +67,37 @@ If the client's version number is valid the server will respond with its own ver
 ## Step 6
 **Client ➡️ Server**
 
+Message: 
+
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
 
 
 ## Step 7
 **Client ⬅️ Server**
+
+This final step provides the result of the login attempt. There are 4 possible messages that the server can send to the client at this step:
+
+### Login Attempt Succeeded
+Message: 
+
+| Enumerator | Description        | Type  | Length |
+|:----------:|:-------------------|:------|-------:|
+
+### Login Attempt Failed
+Message: 
+
+| Enumerator | Description        | Type  | Length |
+|:----------:|:-------------------|:------|-------:|
+
+### Login Service is Not Available
+Message: 
+
+| Enumerator | Description        | Type  | Length |
+|:----------:|:-------------------|:------|-------:|
+
+### New Account - Display EULA
+Message: 
 
 | Enumerator | Description        | Type  | Length |
 |:----------:|:-------------------|:------|-------:|
