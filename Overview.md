@@ -2,4 +2,4 @@ Tribes: Ascend uses unencrypted TCP sockets for the majority of client-server co
 
 *Note: This API and wiki will only cover the TCP side of things.*
 
-Once the client has been authenticated with the login server, the server can be considered to be RESTful, as fetching any data from it henceforth only takes single commands from the client and does not require any additional information solely held by the client. Therefore, we can list the number of commands required to fetch any arbitrary piece of data:
+Once the client has been authenticated with the login server, the server can be considered to be RESTful, as fetching any data from it henceforth only takes single commands from the client and does not require any additional information held solely by the client. Therefore, we can list the number of commands required to fetch any arbitrary piece of data:
