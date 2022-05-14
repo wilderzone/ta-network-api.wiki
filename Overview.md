@@ -1,0 +1,5 @@
+Tribes: Ascend uses unencrypted TCP sockets for the majority of client-server communications. This includes communications for the purposes of authentication, account data retrieval, account data updating, purchases, third-party data retrieval, and socket redirects. UDP is only used between the client and a game server in parallel with an existing TCP connection.
+
+*Note: This API and wiki will only cover the TCP side of things.*
+
+Once the client has been authenticated with the login server, the server can be considered to be RESTful, as fetching any data from it henceforth only takes single commands from the client and does not require any additional information solely held by the client. Therefore, we can list the number of commands required to fetch any arbitrary piece of data:
