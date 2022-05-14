@@ -6,4 +6,5 @@ Once the client has been authenticated with the login server, the server can be 
 
 | Data            | Includes | Commands to Fetch |
 |:----------------|:---------|-----------------:|
-| Account Details | Player Name, Clan Tag, Rank, XP, Gold, Boost Status, Keybinds, Loadouts, Friends List, Followers List. | 1                |
+| Account Details | Player Name, Clan Tag, Rank, XP, Gold, Boost Status, Keybinds, Loadouts, Friends List, Followers List. | 0                |
+| Server List | All available game servers and individually, their: Name, MOTD, Passworded Status, Current Map, Current Gamemode, Rank Limit, In-Progress Status, Number of Players, Team Scores, Time Remaining. | 1                |
