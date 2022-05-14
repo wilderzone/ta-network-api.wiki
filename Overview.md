@@ -8,3 +8,4 @@ Once the client has been authenticated with the login server, the server can be 
 |:----------------|:---------|-----------------:|
 | Account Details | Player Name, Clan Tag, Rank, XP, Gold, Boost Status, Keybinds, Loadouts, Friends List, Followers List. | 0                |
 | Server List | All available game servers and individually, their: Name, MOTD, Passworded Status, Current Map, Current Gamemode, Rank Limit, In-Progress Status, Number of Players, Team Scores, Time Remaining. | 1                |
+| Individual Game Server Details | Team Scores, Time Remaining, List of Connected Players. | 2                |
