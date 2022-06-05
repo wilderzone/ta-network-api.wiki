@@ -33,11 +33,13 @@ If the client's version number is valid the server will respond with its own ver
 **Client ⬅️ Server**
 
 Message: `2a00970103006406f15b0000e303--------------------------------e003000000000000000000000000`
+Message: `2a0097010300640668940000e303279d25592e148d42b6b7c56c5adbf9b9e003000000000000000000000000`
 
 | Enumerator | Description                | Type  | Length |
 |:----------:|:---------------------------|:------|-------:|
 | --         | `2A00`                     | Bytes | 2      |
-| 0197       | `03006406F15B0000`         | Bytes | 8      |
+| 0197       | `03006406`                 | Bytes | 4      |
+| --         | Conversation ID            | Bytes | 4      |
 | 03E3       | Salt                       | Bytes | 16     |
 | 03E0       | `000000000000000000000000` | Bytes | 12     |
 
@@ -109,7 +111,35 @@ Message:
 |:----------:|:-------------------|:------|-------:|
 
 ### New Account - Display EULA
-Message: 
+Message: `47003d000900bc01010079420400fc020559000019020c0c1900190000000000230600000000d60500e303--------------------------------ba00579400000200000000000000`
 
-| Enumerator | Description        | Type  | Length |
-|:----------:|:-------------------|:------|-------:|
+| Enumerator | Description                              | Type           | Length |
+|:----------:|:-----------------------------------------|:---------------|-------:|
+| --         | `4700`                                   | Bytes          | 4      |
+| 003D       | `0900`                                   | EnumBlockArray |        |
+| 01BC       |                                          | EnumBlockArray |        |
+| 0001       | `79`                                     | Bytes          | 1      |
+| 0442       | `00`                                     | Bytes          | 1      |
+| 02FC       | `05590000`                               | Bytes          | 4      |
+| 0219       | `0c0c1900`                               | Bytes          | 4      |
+| 0019       | `00000000`                               | Bytes          | 4      |
+| 0623       | `00000000`                               | Bytes          | 4      |
+| 05D6       | `00`                                     | Bytes          | 1      |
+| 03E3       | Salt                                     | Bytes          | 16     |
+| 00BA       | Conversation ID                          | Bytes          | 4      |
+| --         | `0200000000000000` or `0200000001000000` | Bytes          | 8      |
+
+If the account used to authenticate is a new HiRez account, the server will end the login sequence by sending the above message to the client. This tells the client to display the EULA agreement.
+
+- If the user selects "Decline", the game exits silently without any more communication with the server.
+- If the user selects "Accept", the game prompts the user to enter a "Gamer Name".
+  - If the user selects "Quit" on this prompt, the game exits silently without any more communication with the server. The user will be prompted with the EULA again on next launch.
+  - If the user enters an invalid name (eg, a name with the word "bot" in it lol) and selects "Ok", the game client will silently restart the whole login sequence again, displaying the EULA agreement again.
+  - If the user enters a valid name and selects "Ok", the game client will silently restart the whole login sequence again with the server completing the sequence with the [Login Attempt Succeeded](#login-attempt-succeeded). However, the [authentication message](#step-6) that the client sends to the server will contain the chosen "gamer name" and be structured as follows: `db003a000d00560068000000d5d977feb0b5013718463a50adf7ce03a734708343fc1842a7c4a47f7dac1ce3cc5147e6a90bdebb6cf068ec1cf369cf97a6f294c301312657798801ab77161bcb6d7072d60f328d97d2e1a43c412862cca99a1e04da422daa97563a193f3d7e69b9a9ae6f2c0f939404100077696c6465727a6f6e65626f743030314a030d0077696c6465727a6f6e65303031bc0101006e7106432800007206000000007306017706c3ee58437606ae3f00007406de100000750687240000340400000000000000009e04610b04010000000000000000`
+
+
+| Enumerator | Description                              | Type           | Length |
+|:----------:|:-----------------------------------------|:---------------|-------:|
+
+
+
