@@ -138,7 +138,7 @@ If the account used to authenticate is a new HiRez account, the server will end 
 ![image](https://user-images.githubusercontent.com/22832983/172042933-cb70e37a-795b-4f62-96d4-ca61ecb61d84.png)
 
   - If the user selects `Quit` on this prompt, the game exits silently without any more communication with the server. The user will be prompted with the EULA again on next launch.
-  - If the user enters an invalid name (eg, a name with the word "bot" in it lol) and selects `Ok`, the game client will silently restart the whole login sequence again, displaying the EULA agreement again.
+  - If the user enters an invalid name (eg, a name with the word "bot" in it lol) and selects `Ok`, the game client will silently restart the whole login sequence again, up to the EULA agreement.
   - If the user enters a valid name and selects `Ok`, the game client will silently restart the whole login sequence again with the server completing the sequence with the [Login Attempt Succeeded](#login-attempt-succeeded). However, the [authentication message](#step-6) that the client sends to the server will contain the chosen "gamer name" and be structured as follows: `db003a000d00560068000000d5d977feb0b5013718463a50adf7ce03a734708343fc1842a7c4a47f7dac1ce3cc5147e6a90bdebb6cf068ec1cf369cf97a6f294c301312657798801ab77161bcb6d7072d60f328d97d2e1a43c412862cca99a1e04da422daa97563a193f3d7e69b9a9ae6f2c0f939404100077696c6465727a6f6e65626f743030314a030d0077696c6465727a6f6e65303031bc0101006e7106432800007206000000007306017706c3ee58437606ae3f00007406de100000750687240000340400000000000000009e04610b04010000000000000000`
 
 
