@@ -111,6 +111,8 @@ Message:
 |:----------:|:-------------------|:------|-------:|
 
 ### New Account - Display EULA
+![image](https://user-images.githubusercontent.com/22832983/172042888-4f7d4cf5-f34f-4469-8149-cf19d9b132e4.png)
+
 Message: `47003d000900bc01010079420400fc020559000019020c0c1900190000000000230600000000d60500e303--------------------------------ba00579400000200000000000000`
 
 | Enumerator | Description                              | Type           | Length |
