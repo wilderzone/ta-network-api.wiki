@@ -7,11 +7,12 @@ Message: `1000bc0102009e04610b040189040c000000`
 
 The first message from the client to the server requests a login portal by providing the server with the client's version number.
 
-| Enumerator | Description      | Type  | Length |
-|:----------:|:-----------------|:------|-------:|
-| --         | `1000BC010200`   | Bytes | 6      |
-| 049E       | Version Number   | Bytes | 4      |
-| 0489       | `0C000000`       | Bytes | 4      |
+| Enumerator | Description                | Type  | Length |
+|:----------:|:---------------------------|:------|-------:|
+| 1000       | Message Length (in fields) | Bytes | 2      |
+| --         | `BC010200`                 | Bytes | 4      |
+| 049E       | Version Number             | Bytes | 4      |
+| 0489       | `0C000000`                 | Bytes | 4      |
 
 
 ## Step 2
@@ -21,12 +22,13 @@ Message: `1600bc0103009e04610b040189040c000000190300000000`
 
 If the client's version number is valid the server will respond with its own version number. *Since the game hasn't been updated since 2016, this number is always `610b0401` for both client and server.*
 
-| Enumerator | Description      | Type  | Length |
-|:----------:|:-----------------|:------|-------:|
-| --         | `1600BC010300`   | Bytes | 6      |
-| 049E       | Version Number   | Bytes | 4      |
-| 0489       | `0C000000`       | Bytes | 4      |
-| 0319       | `00000000`       | Bytes | 4      |
+| Enumerator | Description                | Type  | Length |
+|:----------:|:---------------------------|:------|-------:|
+| 1600       | Message Length (in fields) | Bytes | 2      |
+| --         | `BC010300`                 | Bytes | 4      |
+| 049E       | Version Number             | Bytes | 4      |
+| 0489       | `0C000000`                 | Bytes | 4      |
+| 0319       | `00000000`                 | Bytes | 4      |
 
 
 ## Step 3
